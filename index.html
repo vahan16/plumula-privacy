@@ -33,7 +33,7 @@
 </head>
 <body>
   <h1>Plumula — Privacy Policy</h1>
-  <p class="updated">Last updated: 15 November 2026</p>
+  <p class="updated">Last updated: 19 December 2026</p>
 
   <p>
     This policy explains how the <strong>Plumula</strong> app (the “App”), published by
@@ -49,7 +49,7 @@
     <li><strong>The photos you scan, and the questions you ask, are sent to our server and to an AI provider</strong> so a diagnosis or reply can be produced. This is the core of what the App does.</li>
     <li><strong>Location is optional.</strong> From version 1.2 the App can ask for it when you photograph a plant, to put that plant on your own map. A plant growing outdoors can also appear on <strong>everyone's map</strong> if you choose Everyone for it: then its photo shows there too, never your name. See “Location and the map” below.</li>
     <li>Our website (<strong>plumula.world</strong>) and Plumula on the web count visits and button taps <strong>without cookies</strong> and without keeping your IP address. See “Website visits” below.</li>
-    <li>The App shows <strong>no ads</strong> and contains no advertising SDK.</li>
+    <li>The App shows <strong>no ads</strong>. It contains Meta's SDK, which tells Meta the App was installed and opened, and when you finish your first plant scan, so we can measure our ads on Facebook and Instagram. See “Ad measurement” below. On iPhone it never asks to track you and never reads your advertising identifier.</li>
     <li>We do <strong>not</strong> sell your personal information.</li>
   </ul>
 
@@ -78,7 +78,7 @@
     Except for reported content (see “When you report an AI response” below), all of this is stored
     <strong>locally on your device</strong>, in the App's own database and private file storage.
     A copy is also kept in your <strong>Cloud Backup</strong> on our servers (see below), under an
-    anonymous backup ID; we don't browse it. A plant is removed from both when you delete it in the App.
+    anonymous backup ID. Our team can view it (see “Cloud backup &amp; sync”). A plant is removed from both when you delete it in the App.
     Uninstalling the App removes the copy on your device, not the backup (that is what lets a reinstall
     bring your plants back); <strong>Settings → Delete my data</strong> (signed in: <strong>Settings → Profile → Delete account</strong>) removes the backup too.
   </p>
@@ -114,12 +114,15 @@
     follow-up, the plant's latest photo, which again goes only to Google or Mistral) is what gets sent.
   </p>
   <p>
-    <strong>Outside of Cloud Backup and everyone's map, we do not store your photos or messages on our server.</strong>
+    <strong>Outside of Cloud Backup, everyone's map and the not-a-plant scans below, we do not store your photos or messages on our server.</strong>
     When you ask for a diagnosis or reply, they are relayed to the AI provider to produce your result
     and are not written to any database of ours; a copy is kept on our server only in your
     <strong>Cloud Backup</strong> (described next); and only a plant you
     put on <strong>Everyone</strong> has its photo kept there, to show on everyone's map (see “Location
-    and the map”). Each provider then
+    and the map”). A scan the App shows but does not save, because the photo has <strong>no plant</strong> in it or the
+    plant is <strong>artificial</strong>, is kept on our server with its photo, the AI's answer and your install identifier, for
+    <strong>30 days</strong>, then deleted automatically: we look at these to see what the App gets wrong. You never see them
+    again in the App, and nobody else sees them. Each provider then
     handles the request under its own policy, linked above. Two things to know here: Plumula
     currently uses <strong>Google's Gemini API and Mistral AI on their free tiers</strong>, and under
     those providers' terms, content sent on a free tier <strong>may be used to improve their
@@ -219,6 +222,7 @@
     to your account), never given to the AI providers above, and never used for ads or profiling. Anyone who has your
     recovery code can restore that data, so keep it private. Cloudflare stores it on our behalf
     (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a>).
+    <strong>Who can see it:</strong> a small Plumula team can view backed-up plants, diagnoses, chats and photos in our internal admin tool, which only the team can sign in to. We look only when needed: to answer a support request, fix a problem, check a purchase or improve the diagnoses. We never sell this data or show it to anyone outside the team, other than the service providers named in this policy.
     <strong>Settings → Delete my data</strong> (signed in: <strong>Settings → Profile → Delete account</strong>) erases the cloud copy — every backed-up record <em>and</em> photo (see “Data retention and deletion”).
   </p>
 
@@ -324,8 +328,21 @@
       cookie</strong>, it makes a one-way hash of your IP address and user agent together with a random
       value that is deleted when the day ends: your <strong>IP address is never stored</strong>, and once
       that day's value is gone the hash can't be made again or linked to you. Crawlers and automated
-      tools are not counted. No cookies, no third-party analytics and no advertising trackers are used
-      on these sites, and the counts are shared with no one.
+      tools are not counted. No tracking cookies, no third-party analytics and no advertising trackers are
+      used on these sites, and the counts are shared with no one.
+    </li>
+    <li>
+      <strong>The website's free scan.</strong> On a phone, plumula.world lets you scan one plant without the
+      App. The photo goes to the AI providers as any scan does (see “Plant photos”), and the photo and the
+      result are kept on our server for <strong>30 days</strong>, under a random code, so the page can show it
+      again and the App can take it over when you install it; then they are deleted. The code is kept in a
+      strictly necessary cookie, <code>__Host-plumula-try</code> (400 days), so each browser gets one free scan.
+      To stop scripted abuse, our server counts scans per network for an hour, keyed on a one-way hash of
+      your IP address. When you tap the App Store button after a scan, it keeps, for <strong>one hour</strong>,
+      that hash with your iOS version, language, screen size and time zone, so the App, when first opened,
+      can find your scan; it is deleted once matched or after the hour. The tap also copies the scan's link to your
+      clipboard, which the App reads only if you tap its Paste button. On Android the code travels in
+      Google Play's install referrer instead. None of this is used for advertising or shared with anyone.
     </li>
     <li>
       <strong>Crash and error reports.</strong> When the App crashes or runs into an error in its own
@@ -342,6 +359,24 @@
       identifier so we can review it and improve safety. Unlike your plant data, these reports are
       stored on our server. See “When you report an AI response” below.
     </li>
+    <li id="ad-measurement">
+      <strong>Ad measurement.</strong> We advertise the App on Facebook and
+      Instagram. To learn which ads bring people to it, the App contains <strong>Meta's SDK</strong>
+      (Meta Platforms), which sends Meta: that the App was installed and each time it is opened, the first time a
+      scan identifies a plant (only that it happened, never the photo, the plant or the diagnosis), on Android your
+      device's <strong>advertising ID</strong>, and general device information (model, operating system, language, time
+      zone, app version). Meta uses it to count installs and events from its ads and may use it as its own
+      <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Privacy Policy</a> describes.
+      To see which ad brought an install, the App also tells our server, once, the link Google Play says it was
+      installed from (on Android; for a Meta ad, Meta seals the ad's campaign in it, which our server opens) and
+      the anonymous ID Meta's SDK gives the App. Our server keeps them with the install's country and day, under
+      a one-way hash of the analytics identifier, never the identifier itself.
+      No plant photos, chat content, location, name or email are sent to Meta. You can reset or delete your
+      advertising ID in Android's Settings (Privacy → Ads), and turn off ad personalization based on other apps'
+      activity in your Facebook or Instagram settings (Accounts Center → Ad preferences). On iPhone the App never
+      asks to track you and never reads your advertising identifier (IDFA): Meta learns which of its ads led to an
+      install only through Apple's SKAdNetwork, which reports installs per campaign, never per person.
+    </li>
     <li>
       <strong>Purchases.</strong> The optional <strong>Plus</strong> and <strong>Canopy</strong>
       subscriptions are processed by <strong>Apple (App Store / StoreKit)</strong> or
@@ -350,8 +385,8 @@
       unlock the right features and count scans.
     </li>
   </ul>
-  <p><strong>The App contains no advertising SDK and shows no ads.</strong> We do not use your data
-  for advertising, ad personalization, or to track you across other apps or services.</p>
+  <p><strong>The App shows no ads.</strong> Apart from the ad measurement above, we do not use your data for
+  advertising or ad personalization, and the iPhone app does not track you across other apps or services.</p>
 
   <h2>When you report an AI response</h2>
   <p>
@@ -400,7 +435,7 @@
     Analytics (usage analytics, through our server), Apple Maps and OpenFreeMap (the map), Google's
     Geocoding API (place search, through our server), Resend (the emails to your account's address, if you
     sign in, and our own alerts about failed requests), Wikipedia (species descriptions on the map), GBIF and iNaturalist (outside observations on the map and their photos), your
-    browser's push service (web reminders, if you turn them on), Apple/Google (purchases in their stores) and Paddle (purchases on the web) — strictly to provide their
+    browser's push service (web reminders, if you turn them on), Meta (ad measurement), Apple/Google (purchases in their stores) and Paddle (purchases on the web) — strictly to provide their
     part of the App. What you choose to put on <strong>everyone's map</strong> or post in a plant's talk is,
     by design, visible to other people using the App (see “Location and the map”).
   </p>
@@ -409,7 +444,8 @@
   <p>
     Your plants, photos, diagnoses and chats live on your device: delete a plant or a scan in the App,
     or uninstall the App, to remove them locally. A photo or message sent for a diagnosis or reply is
-    not kept by us beyond answering it, apart from the copy in your Cloud Backup. The scan counter tied to your install identifier is retained so limits still work
+    not kept by us beyond answering it, apart from the copy in your Cloud Backup and a not-a-plant scan, which is deleted
+    30 days after it was made (see “Photos and AI processing”). The scan counter tied to your install identifier is retained so limits still work
     if you reinstall. A copy of your plant data and
     compressed photos is also kept on our servers under your anonymous backup ID until you erase it
     (below); uninstalling the App does <em>not</em> remove the cloud copy.
@@ -455,7 +491,10 @@
     App. Cloudflare processes your device's IP address to route requests and rate-limit abuse. We do not
     keep it with your data: an address that sends too many requests is recorded in an abuse alert we
     email to ourselves, and two anti-abuse limits (new web gardens, older apps reaching a backup) keep
-    only a one-way hash of it, for at most two days. No method of storage or transmission is 100% secure.
+    only a one-way hash of it, for at most two days. From the connection our server also notes, at most once a
+    day, the <strong>approximate country</strong> your install's requests come from (the country only, never a
+    region, city or address), next to your install identifier, so we know where the App is used; it is erased
+    with the rest when you delete your data. No method of storage or transmission is 100% secure.
   </p>
 
   <h2>Changes to this policy</h2>
