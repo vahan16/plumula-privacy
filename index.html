@@ -33,7 +33,7 @@
 </head>
 <body>
   <h1>Plumula — Privacy Policy</h1>
-  <p class="updated">Last updated: 19 December 2026</p>
+  <p class="updated">Last updated: 25 December 2026</p>
 
   <p>
     This policy explains how the <strong>Plumula</strong> app (the “App”), published by
@@ -49,7 +49,7 @@
     <li><strong>The photos you scan, and the questions you ask, are sent to our server and to an AI provider</strong> so a diagnosis or reply can be produced. This is the core of what the App does.</li>
     <li><strong>Location is optional.</strong> From version 1.2 the App can ask for it when you photograph a plant, to put that plant on your own map. A plant growing outdoors can also appear on <strong>everyone's map</strong> if you choose Everyone for it: then its photo shows there too, never your name. See “Location and the map” below.</li>
     <li>Our website (<strong>plumula.world</strong>) and Plumula on the web count visits and button taps <strong>without cookies</strong> and without keeping your IP address. See “Website visits” below.</li>
-    <li>The App shows <strong>no ads</strong>. It contains Meta's SDK, which tells Meta the App was installed and opened, and when you finish your first plant scan, so we can measure our ads on Facebook and Instagram. See “Ad measurement” below. On iPhone it never asks to track you and never reads your advertising identifier.</li>
+    <li>The App shows <strong>no ads</strong>. So we can measure our ads on Facebook and Instagram, Meta is told, for each device, that the App was installed and opened, when you finish your first plant scan and, from newer versions, when you start a trial or subscription and its price. Newer versions do this through our own server, which includes your IP address and an anonymous ID; older ones contain Meta's SDK. See “Ad measurement” below. On iPhone the App never reads your advertising identifier.</li>
     <li>We do <strong>not</strong> sell your personal information.</li>
   </ul>
 
@@ -116,7 +116,9 @@
   <p>
     <strong>Outside of Cloud Backup, everyone's map and the not-a-plant scans below, we do not store your photos or messages on our server.</strong>
     When you ask for a diagnosis or reply, they are relayed to the AI provider to produce your result
-    and are not written to any database of ours; a copy is kept on our server only in your
+    and are not written to any database of ours, except that a diagnosis's text (never its photo) is kept
+    with your install identifier for about <strong>a day</strong>, then deleted automatically, so a photo sent again after a lost
+    connection gets the same answer without using another scan; a copy is kept on our server only in your
     <strong>Cloud Backup</strong> (described next); and only a plant you
     put on <strong>Everyone</strong> has its photo kept there, to show on everyone's map (see “Location
     and the map”). A scan the App shows but does not save, because the photo has <strong>no plant</strong> in it or the
@@ -307,8 +309,9 @@
       creates, your subscription level and the language the App's AI writes in, general device
       information (phone or tablet, operating system and its version, device model), and an
       approximate location (country, region and city) our server derives from the connection. Your
-      IP address, plant photos and chat content are not passed on. We use it in aggregate; it is not
-      used to identify you personally or for advertising. See
+      IP address, plant photos and chat content are not passed on to Google. We use it in aggregate; it is not
+      used to identify you personally or for advertising. (The few events told to Meta are listed under
+      <a href="#ad-measurement">Ad measurement</a>.) See
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
       Our server also counts the same events itself, per day, by event, country and phone or tablet. To
       count each install once a day it keeps a one-way hash of the analytics identifier made with a random
@@ -360,22 +363,39 @@
       stored on our server. See “When you report an AI response” below.
     </li>
     <li id="ad-measurement">
-      <strong>Ad measurement.</strong> We advertise the App on Facebook and
-      Instagram. To learn which ads bring people to it, the App contains <strong>Meta's SDK</strong>
-      (Meta Platforms), which sends Meta: that the App was installed and each time it is opened, the first time a
-      scan identifies a plant (only that it happened, never the photo, the plant or the diagnosis), on Android your
-      device's <strong>advertising ID</strong>, and general device information (model, operating system, language, time
-      zone, app version). Meta uses it to count installs and events from its ads and may use it as its own
+      <strong>Ad measurement.</strong> We advertise the App on Facebook and Instagram. To learn which ads
+      bring people to it, <strong>Meta</strong> (Meta Platforms) is told about some things that happen in the
+      App, one device at a time. How depends on your version:
+      <ul>
+        <li><strong>iPhone from version 1.3.2, and Android versions after 1.3.4:</strong> the App does not contain
+          Meta's SDK. <strong>Our server</strong> sends Meta these events: that the App was installed, each time it
+          is opened, the first time a scan identifies a plant (only that it happened, never the photo, the plant
+          or the diagnosis), and when you start a free trial, a subscription or another purchase, with the plan,
+          its <strong>price</strong> and currency. With each event it sends your <strong>IP address</strong>, the
+          App's user agent (a short text naming the app and system software), an <strong>anonymous ID</strong>
+          for your installation, your time zone and region setting, and general device information (model,
+          operating system, language, screen size, app version). On Android it also sends your device's
+          <strong>advertising ID</strong>, unless you have limited or deleted it, the app store that installed
+          the App and the link Google Play says it was installed from. On iPhone each event is marked “tracking
+          not enabled”; it is still sent.</li>
+        <li><strong>Older versions:</strong> the App contains <strong>Meta's SDK</strong>, which itself sends Meta
+          that the App was installed, each time it is opened, the first time a scan identifies a plant, general
+          device information, an anonymous ID and, on Android, the advertising ID. Like any connection, it shows
+          Meta your IP address.</li>
+      </ul>
+      Meta uses this to count installs and events from its ads, may match it to people who use its services, and
+      may use it as its own
       <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Privacy Policy</a> describes.
+      On iPhone the App never reads your advertising identifier (IDFA); Apple's SKAdNetwork also reports installs to
+      Meta per campaign.
       To see which ad brought an install, the App also tells our server, once, the link Google Play says it was
-      installed from (on Android; for a Meta ad, Meta seals the ad's campaign in it, which our server opens) and
-      the anonymous ID Meta's SDK gives the App. Our server keeps them with the install's country and day, under
-      a one-way hash of the analytics identifier, never the identifier itself.
-      No plant photos, chat content, location, name or email are sent to Meta. You can reset or delete your
+      installed from (on Android; for a Meta ad, Meta seals the ad's campaign in it, which our server opens) and,
+      in versions with Meta's SDK, the anonymous ID that SDK gives the App. Our server keeps them, or the anonymous
+      ID it makes itself, with the install's country and day, under a one-way hash of the analytics identifier,
+      never the identifier itself.
+      No plant photos, chat content, GPS location, name or email are sent to Meta. You can reset or delete your
       advertising ID in Android's Settings (Privacy → Ads), and turn off ad personalization based on other apps'
-      activity in your Facebook or Instagram settings (Accounts Center → Ad preferences). On iPhone the App never
-      asks to track you and never reads your advertising identifier (IDFA): Meta learns which of its ads led to an
-      install only through Apple's SKAdNetwork, which reports installs per campaign, never per person.
+      activity in your Facebook or Instagram settings (Accounts Center → Ad preferences).
     </li>
     <li>
       <strong>Purchases.</strong> The optional <strong>Plus</strong> and <strong>Canopy</strong>
@@ -386,7 +406,7 @@
     </li>
   </ul>
   <p><strong>The App shows no ads.</strong> Apart from the ad measurement above, we do not use your data for
-  advertising or ad personalization, and the iPhone app does not track you across other apps or services.</p>
+  advertising or ad personalization.</p>
 
   <h2>When you report an AI response</h2>
   <p>
@@ -435,7 +455,7 @@
     Analytics (usage analytics, through our server), Apple Maps and OpenFreeMap (the map), Google's
     Geocoding API (place search, through our server), Resend (the emails to your account's address, if you
     sign in, and our own alerts about failed requests), Wikipedia (species descriptions on the map), GBIF and iNaturalist (outside observations on the map and their photos), your
-    browser's push service (web reminders, if you turn them on), Meta (ad measurement), Apple/Google (purchases in their stores) and Paddle (purchases on the web) — strictly to provide their
+    browser's push service (web reminders, if you turn them on), Meta (ad measurement: the events, IP address and anonymous ID listed above), Apple/Google (purchases in their stores) and Paddle (purchases on the web) — strictly to provide their
     part of the App. What you choose to put on <strong>everyone's map</strong> or post in a plant's talk is,
     by design, visible to other people using the App (see “Location and the map”).
   </p>
@@ -488,7 +508,8 @@
     On your device your plant data is protected by the device's own security (lock screen, OS
     sandboxing); your Cloud Backup is stored by Cloudflare and reachable only with your account or
     recovery code. All network requests use secure (HTTPS) connections, and our proxy is locked to the
-    App. Cloudflare processes your device's IP address to route requests and rate-limit abuse. We do not
+    App. Cloudflare processes your device's IP address to route requests and rate-limit abuse, and
+    our server passes it to Meta with the events under “Ad measurement”. We do not
     keep it with your data: an address that sends too many requests is recorded in an abuse alert we
     email to ourselves, and two anti-abuse limits (new web gardens, older apps reaching a backup) keep
     only a one-way hash of it, for at most two days. From the connection our server also notes, at most once a
