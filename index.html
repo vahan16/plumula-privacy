@@ -86,7 +86,7 @@
   <h2>Photos and AI processing</h2>
   <p>
     To diagnose a plant, the App sends the <strong>photo</strong> plus the measured facts around it
-    (a light reading, and local weather where available) to
+    (a light reading, the season, and the times of sunrise and sunset) to
     <strong>our proxy server</strong>, which runs on <strong>Cloudflare Workers</strong>. Our server
     forwards the request to an <strong>AI provider</strong> to produce the result. The providers we
     use are:
@@ -97,14 +97,18 @@
     <li><strong>Groq</strong> (fast inference of open AI models) — <strong>chat text only</strong> — <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a></li>
   </ul>
   <p>
-    Local weather does <strong>not</strong> use your device's location, even when you allow the map to
-    (see “Location and the map”). It comes from your device's <strong>time zone</strong> — a settings value, not a sensor:
-    the App looks that zone's approximate coordinates up in a table bundled inside it and asks
-    <strong>Open-Meteo</strong> (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">terms &amp; privacy</a>)
-    for the forecast. The coordinates describe a city-sized area rather than you, carry no identifier,
-    and are not stored by us. A photo you <strong>pick from your gallery</strong> is different: if the photo
-    itself carries the place it was taken (its GPS tags), the App asks Open-Meteo for the weather at that
-    place instead, never at your device's time zone. Those coordinates are not stored by us either.
+    The App no longer looks up the <strong>weather</strong>. The season and the hours of daylight, which help it
+    judge the light in a photo, are worked out on your device: from your device's <strong>time zone</strong> (a
+    settings value, not a sensor), or, for a photo you <strong>pick from your gallery</strong> that carries the
+    place it was taken (its GPS tags), from that place. That place is not sent with the photo's facts: only
+    which half of the world it is in, and the sunrise and sunset rounded to a quarter of an hour.
+  </p>
+  <p>
+    <strong>Older versions</strong> of the App, until they are updated, still ask <strong>Open-Meteo</strong>
+    (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">terms &amp; privacy</a>) for the
+    local weather, and send it with the photo. They ask for the approximate coordinates of your time zone, a
+    city-sized area, never for your device's location; for a picked photo with GPS tags, they ask for the
+    place it was taken. Those requests carry no identifier, and we do not store the coordinates.
   </p>
   <p>
     Your <strong>photos</strong> are sent only to <strong>Google</strong> or <strong>Mistral AI</strong>
@@ -464,7 +468,7 @@
     The only sharing is with the service providers named above — the AI providers that produce a
     diagnosis or chat reply (<strong>Google Gemini</strong>, <strong>Mistral AI</strong>, and
     <strong>Groq</strong>), Cloudflare (which hosts our proxy, stores
-    your backed-up plant data + compressed photos, and checks web sign-ins with Turnstile), Open-Meteo (weather for your device's time zone, or for where a picked photo was taken), Google
+    your backed-up plant data + compressed photos, and checks web sign-ins with Turnstile), Open-Meteo (older versions of the App only: weather for your device's time zone, or for where a picked photo was taken), Google
     Analytics (usage analytics, through our server), Apple Maps and OpenFreeMap (the map), Google's
     Geocoding API (place search, through our server), Resend (the emails to your account's address, if you
     sign in, and our own alerts about failed requests), Wikipedia (species descriptions on the map), GBIF and iNaturalist (outside observations on the map and their photos), your
