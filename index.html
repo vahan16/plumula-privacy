@@ -33,7 +33,7 @@
 </head>
 <body>
   <h1>Plumula — Privacy Policy</h1>
-  <p class="updated">Last updated: 27 December 2026</p>
+  <p class="updated">Last updated: 29 December 2026</p>
 
   <p>
     This policy explains how the <strong>Plumula</strong> app (the “App”), published by
@@ -218,7 +218,7 @@
     <li>your <strong>plant data</strong> — diagnoses, verdicts, care history, progress check-ins, watering
       records, notes and chats — as text records in a database (Cloudflare D1);</li>
     <li>your <strong>plant photos</strong>, uploaded as <strong>compressed (downscaled)</strong> images to
-      object storage (Cloudflare R2) — not the full-resolution originals;</li>
+      object storage (Cloudflare R2), or as they are when your phone can't make them smaller;</li>
     <li>your <strong>profile</strong>: the name you give the App and, if you choose one, your profile
       picture (a small copy, at most 512 pixels across), so they follow your account to every device you
       sign in on. You can change or remove both in <strong>Settings → Profile</strong>.</li>
@@ -284,7 +284,8 @@
   <h2>Purchases</h2>
   <p>
     A plan bought in the <strong>App Store</strong> or on <strong>Google Play</strong> is sold by Apple or
-    Google, who take the payment; the App learns only which plan is active. A plan bought on
+    Google, who take the payment; the App learns which plan is active and tells our server which order it came from
+    (see “Purchase reports” below). A plan bought on
     <strong>plumula.world</strong> is sold by our online reseller <strong>Paddle.com</strong>, the
     Merchant of Record: Paddle collects your email address, your payment details and the country (and, where
     tax rules need it, the address) you pay from, under its own privacy notice, to take the payment, charge
@@ -301,10 +302,22 @@
       scan limits, the App sends a per-installation identifier with each scan — on Android the
       Android ID, on iOS a random identifier the App keeps in the device's Keychain (first taken from
       the vendor identifier, <code>identifierForVendor</code>), so it stays the same if the App is
-      deleted and installed again. Our server stores
-      <strong>only</strong> that identifier, a period (e.g. the month), and a <strong>count of
-      scans</strong>. It is not linked to your name, email or device contacts, it carries none of
-      your plant data, and it is not used for advertising or tracking across apps.
+      deleted and installed again. With this
+      identifier our server keeps the <strong>count of scans</strong> per period (e.g. the month), the plan the App
+      reports, the country, the backup it restores and any purchase report. It also keeps with it: the days you
+      reached a limit (for 30 days), how many texts the map
+      asked the AI for that day, the answer to a scan you just made (for a day, so a lost connection doesn't cost
+      you a second scan), what you report or write to us, and any limit or setting we put on that phone. If you
+      sign in, that backup belongs to your account, and so leads to the email you signed in with. The identifier
+      itself carries none of your plant data, and it is not used for advertising or tracking across apps.
+    </li>
+    <li>
+      <strong>Proof that it is the App.</strong> To keep scripts from using the scans we pay for, the App asks your
+      device to vouch for it: <strong>Play Integrity</strong> on Android (Google checks the App and the device, and
+      our server asks Google for the result) and <strong>App Attest</strong> on iPhone (Apple certifies a key made
+      on your device; our server keeps its public half and a counter). We keep with your install identifier the day
+      it last proved itself, for 30 days. A phone that can't prove itself still works: to limit how many such phones
+      one network can start in a day, we count them under a one-way hash of the day and the IP address. A past day's counts are removed daily.
     </li>
     <li>
       <strong>Analytics.</strong> The App sends app-usage events (for example, which screens are
@@ -356,7 +369,8 @@
       code, it sends our server the error and where in the App's code it happened (its stack trace),
       the App's version, and the operating system and its version, so we can fix it. A crash is sent
       the next time the App is opened; on iPhone it comes from the crash report the system gives the
-      App about itself. Our server keeps one
+      App about itself. It also says which phone model it was. A purchase
+      that fails sends the store's error the same way. Our server keeps one
       record per kind of error and how many times it happened. A report carries no identifier of you
       or your device, and none of your plant photos or chat content.
     </li>
@@ -416,6 +430,23 @@
       or store your payment card details. The App knows your current subscription level so it can
       unlock the right features and count scans.
     </li>
+    <li>
+      <strong>Purchase reports.</strong> When you buy a plan in the App, and when the App opens and the store says
+      you own one, the App tells our server the store, the product, the order number, the date, whether it was a test
+      purchase and, on Android, <strong>Google Play's purchase token</strong>. We keep them with your install
+      identifier and your backup, and ask Apple or Google whether that order is active, cancelled or refunded, so we
+      can help with a purchase and count our sales. Whether a purchase went through is also one of the usage events
+      under “Analytics”.
+    </li>
+    <li>
+      <strong>Server logs.</strong> Our server runs at Cloudflare, which keeps a log of every request for up to
+      <strong>seven days</strong>, so we can find what went wrong. Cloudflare's own entry holds the address
+      that was asked for (for a backed-up photo it contains the backup ID), when, the country, technical details your
+      device or browser sends with a request, and how it ended. Our own lines beside it say what the
+      server did: the plant's name in a scan, the plan, how many plants were synced. In them a backup or an install is named by
+      <strong>the first 8 characters</strong> of its identifier at most, and they never hold your email address, your
+      photos, or what you wrote in a chat, a report or feedback. Logs are not erased one person at a time; they go after the seven days.
+    </li>
   </ul>
   <p><strong>The App shows no ads.</strong> Apart from the ad measurement above, we do not use your data for
   advertising or ad personalization.</p>
@@ -430,8 +461,9 @@
   </p>
   <p>
     The same goes for <strong>feedback</strong> you send from the App (“Tell us what's wrong”): we store
-    your words, the screen you sent them from and your install identifier, and email them to ourselves so
-    we can read them. “Delete my data” erases them too.
+    your words, the screen you sent them from and your install identifier, and email your words, the
+    screen and the first 8 characters of that identifier to ourselves so we can read them. “Delete my data” erases what is stored on our server. The copy in our mailbox
+    stays until we delete it: write to us (see “Contact”) if you want it gone.
   </p>
 
   <h2>Device permissions</h2>
@@ -447,7 +479,8 @@
   <p>
     On-device data is used only to provide the App's features (your plant history, timelines,
     reminders). Photos and messages are used to produce the diagnosis or reply you asked for. The
-    install identifier is used only to count scans against your plan and to prevent abuse. Analytics
+    install identifier is used to count scans against your plan, to find your backup after a reinstall, to tell
+    which phone a purchase belongs to and to prevent abuse. Analytics
     and crash reports are used in aggregate to understand usage and fix problems. Store data is used
     by Apple/Google to process purchases.
   </p>
@@ -459,7 +492,7 @@
       Backup and account, your plan and its scans, reminders, the emails about your account, and what you
       choose to put on everyone's map or in a plant's talk.</li>
     <li><strong>Our legitimate interest</strong> in keeping the App working, fair and safe: scan limits and
-      protection against abuse, crash and error reports, the scans we keep for 30 days to see what the App gets
+      protection against abuse, proof that a request comes from the App, server logs, purchase reports, crash and error reports, the scans we keep for 30 days to see what the App gets
       wrong, reports and feedback you send, usage and visit counts, and seeing which ad an install came from.
       You can object to any of these (see “Your rights”).</li>
     <li><strong>Your consent:</strong> what our server tells Meta (see “Ad measurement”), and the camera,
@@ -500,8 +533,8 @@
     Your plants, photos, diagnoses and chats live on your device: delete a plant or a scan in the App,
     or uninstall the App, to remove them locally. A photo or message sent for a diagnosis or reply is
     not kept by us beyond answering it, apart from the copy in your Cloud Backup and a not-a-plant scan, which is deleted
-    30 days after it was made (see “Photos and AI processing”). The scan counter tied to your install identifier is retained so limits still work
-    if you reinstall. A copy of your plant data and
+    30 days after it was made (see “Photos and AI processing”). The scan counter tied to your install identifier is
+    retained so limits still work if you reinstall, and purchase reports are kept until you delete your data. A copy of your plant data and
     compressed photos is also kept on our servers under your anonymous backup ID until you erase it
     (below); uninstalling the App does <em>not</em> remove the cloud copy.
   </p>
@@ -516,10 +549,26 @@
     address you signed in with or with your recovery code.
     This resets the analytics identifier and asks our server to remove the data tied to your install:
     any reported content is deleted, the scan counter is replaced with an anonymous, one-way hashed
-    record so it cannot simply be reset by reinstalling, and — if you used Cloud Backup — every
+    record (the count of chat messages is only ever kept as one) so it cannot simply be reset by reinstalling, and — if you used Cloud Backup — every
     backed-up record and photo is erased from our servers, as are your plants on everyone's map and
-    everything you posted in their talk. You can also contact us at the address below
-    to make the same request.
+    everything you posted in their talk. The plan the App reported, the country, purchase reports and any plan we gave
+    you go too, and so does, in the newest versions of the App, the record of which ad brought the install.
+    You can also contact us at the address below to make the same request.
+  </p>
+  <p><strong>What stays after you delete:</strong></p>
+  <ul>
+    <li>the numbers of scans and of chat messages used, under a one-way hash of the install identifier, so deleting can't be used to get
+      new free scans;</li>
+    <li>for an account, a note that this backup ID was erased and when, so an old phone can't fill it again;</li>
+    <li>if we had stopped scans for your account, the stop moves to its phones, and <strong>a phone we blocked</strong>
+      stays blocked;</li>
+    <li>for a phone that can't prove itself when you delete, the day it last did, until its 30 days are over, and, if the
+      request couldn't open the backup (for example, you had signed out of its account), which backup that phone used; for
+      any phone, that day's hashed counts described under “Proof that it is the App”;</li>
+    <li>emails already sent, to you or to ourselves, and the server logs until their seven days are over.</li>
+  </ul>
+  <p>
+    What Google Analytics, Meta, Apple, Google Play and Paddle already received is kept under their own policies.
   </p>
 
   <h2>Children's privacy</h2>
@@ -558,13 +607,20 @@
   <h2>Security</h2>
   <p>
     On your device your plant data is protected by the device's own security (lock screen, OS
-    sandboxing); your Cloud Backup is stored by Cloudflare and reachable only with your account or
-    recovery code. All network requests use secure (HTTPS) connections, and our proxy is locked to the
-    App. Cloudflare processes your device's IP address to route requests and rate-limit abuse, and
+    sandboxing); your Cloud Backup is stored by Cloudflare and opened with your account or with your recovery code. A
+    backup without an account is also opened by your phone's install identifier, so a reinstalled App finds your plants; an
+    account's backup is not, except on a phone with an older version of the App that already used it before the account was made.
+    All network requests use secure (HTTPS) connections. Our server accepts only requests that carry the
+    App's key and asks phones to prove that they run the App (see “Proof that it is the App”); a phone
+    that can't is still let in, within limits. Cloudflare processes your device's IP address to route requests and rate-limit abuse, and
     our server passes it to Meta with the events under “Ad measurement”. We do not
-    keep it with your data: an address that sends too many requests is recorded in an abuse alert we
-    email to ourselves, and two anti-abuse limits (new web gardens, older apps reaching a backup) keep
-    only a one-way hash of it, for at most two days. From the connection our server also notes, at most once a
+    keep it with your data: an address that sends too many requests is recorded in an abuse alert,
+    which we email to ourselves and which our server forgets after two to three days; the server logs can hold it for up to seven days; and
+    anti-abuse limits (new web gardens, older apps reaching a backup, phones that can't prove themselves, the
+    website's free scan, texts the map asks the AI for) keep a hash of it. A hash hides an address but, for someone holding our
+    database and trying every address, not for certain. These hashes count for an hour or a day. The ones for
+    phones are removed daily; the others when a later request of the same kind comes, so one can stay longer if none does. When one network
+    names many phones in a day, an abuse alert keeps its hash for two to three days too. From the connection our server also notes, at most once a
     day, the <strong>approximate country</strong> your install's requests come from (the country only, never a
     region, city or address), next to your install identifier and, for a backup, its backup identifier, so we know where the App is used; it is erased
     with the rest when you delete your data. No method of storage or transmission is 100% secure.
